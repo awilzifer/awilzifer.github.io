@@ -1,0 +1,41 @@
+:root{--paper:#fff;--paper-2:#f4f4f1;--paper-3:#e9e9e5;--surface:#fff;--ink:#0b0b0c;--ink-soft:#2a2b2e;--muted:#5d5f63;--muted-2:#6b6d72;--navy:#17181a;--navy-700:#121314;--navy-900:#0b0b0c;--camel:oklch(0.48 0.14 135);--camel-600:oklch(0.45 0.13 135);--camel-tint:oklch(0.96 0.06 125);--camel-light:oklch(0.89 0.2 125);--line:#d9d9d6;--line-2:#c9c9c5;--sig:oklch(0.89 0.2 125);--rule-d:#2c2d30;--mute-d:#a3a5aa;--serif:"Archivo",system-ui,sans-serif;--sans:"Archivo",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--r:0px;--r-sm:0px;--r-lg:0px;--shadow-sm:none;--shadow-md:none;--shadow-lg:none}
+body{font-family:var(--sans);background:#fff;color:var(--ink)}
+a:hover{color:var(--camel-600)}
+main *:not(.chk):not(.dot):not(.t-dot){border-radius:0!important}
+h1,h2,h3,h4,.sec-title,.display,.rx-sec h2,.rx-end p.lead{font-family:var(--sans)!important;font-weight:800!important;font-stretch:68%;letter-spacing:-.01em}
+h1 em,h2 em,h3 em,h4 em,.cs-hero h1 em,.rx-hero h1 em,h2.sec-title em,.display em{font-style:normal!important}
+.site-head,.site-head.scrolled{background:var(--ink)!important;border-bottom:1px solid var(--rule-d);box-shadow:none;backdrop-filter:none}
+.site-head .brand .mark{color:#fff;font-family:var(--sans);font-weight:900;font-stretch:72%;text-transform:uppercase;letter-spacing:-.01em;font-size:22px}
+.site-head .brand .role{color:var(--mute-d);font-family:var(--mono)}
+.site-head .nav a{color:#fff;font-weight:600}.site-head .nav a:hover{color:var(--sig)}.site-head .nav a::after{display:none}
+.site-head .nav .nav-cta{background:var(--sig);color:var(--ink)!important;border:0;border-radius:0;padding:7px 14px!important}.site-head .nav .nav-cta:hover{background:#fff}
+.site-foot{background:var(--ink);color:var(--mute-d);border-top:1px solid var(--rule-d);font-family:var(--mono);font-size:12px}
+.site-foot a,.site-foot .brand .mark{color:var(--mute-d)}.site-foot a:hover{color:var(--sig)}
+.cs-hero,.rx-hero{background:var(--ink);color:#fff;box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax)}
+.cs-hero h1,.rx-hero h1{color:#fff!important;line-height:.95}
+.cs-hero h1 em,.rx-hero h1 em{color:var(--sig)!important}
+.cs-hero p,.cs-hero .sub,.rx-hero .rx-sum,.rx-hero p{color:#d6d7da!important}
+.rx-hero .rx-sub{color:var(--sig)!important;font-family:var(--sans);font-style:normal;font-weight:600}
+.cs-hero .eyebrow,.rx-kick{color:var(--sig)!important;font-family:var(--mono)}
+.cs-hero .eyebrow::before{display:none}
+.cs-back{color:var(--mute-d)!important}.cs-back:hover{color:var(--sig)!important}
+.rx-org .o{color:#fff}
+.rx-hero .rx-tags li,.cs-hero .rx-tags li{background:transparent;border-color:var(--rule-d);color:#d6d7da}
+.rx-hero .rx-stat,.cs-hero .rx-stat,.cs-hero .cs-meta div{background:var(--navy);border-color:var(--rule-d)}
+.rx-stat .n{font-family:var(--mono)!important;font-weight:600;letter-spacing:-.02em}
+.cs-hero .rx-stat .n,.rx-hero .rx-stat .n{color:#fff}
+.cs-hero .rx-stat .l,.rx-hero .rx-stat .l,.cs-hero .rx-stat p,.rx-hero .rx-stat p{color:var(--mute-d)}
+.cs-hero .cs-meta .k{color:var(--mute-d)}.cs-hero .cs-meta .v{color:#fff}
+.cs-hero::before{background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)}
+.sec-head .rule{background:var(--ink);height:4px}
+.sec-num{font-family:var(--mono);color:var(--muted)}
+.rx-sec{border-top:4px solid var(--ink)}
+.rx-sec h2{text-transform:uppercase;font-size:26px}
+.cs-stats .s .n,.module .mn,.goal .num,.lesson .lk,.rx-mods li span{font-family:var(--mono)!important}
+.btn{border-radius:0!important;font-family:var(--sans);font-weight:700}
+.btn--primary{background:var(--ink);color:#fff}.btn--primary:hover{background:var(--camel-600)}
+.btn--camel{background:var(--sig);color:var(--ink)}.btn--camel:hover{background:var(--ink);color:#fff}
+.btn--ghost{border-color:var(--ink);color:var(--ink)}
+.ai-band,.cs-dark,.contact,.stats{background:var(--ink)!important}
+.cs-section.band--paper2{background:var(--paper-2)}
+.ai-band .exlink,.ai-band .modcard,.contact .exlink{--camel:oklch(0.48 0.14 135);--camel-600:oklch(0.45 0.13 135)}

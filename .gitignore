@@ -1,0 +1,25 @@
+# Local work and private files
+.*
+!.nojekyll
+!.gitignore
+Thumbs.db
+Desktop.ini
+node_modules/
+review/
+backups/
+*.log
+*.bak
+*.tmp
+*~
+*.zip
+*.tar*
+*.doc*
+*.pdf
+*.pem
+*.key
+*.pfx
+*.env
+*.csv
+*.xlsx
+*.ps1
+*.py

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Assisted Syllabus Rollover | Ann Wilson</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/portfolio.css">
+<link rel="stylesheet" href="assets/casestudy.css">
+<style>
+.flowdiag{margin-top:34px;background:var(--surface);border:1px solid #e2ded2;border-radius:14px;padding:clamp(20px,3vw,32px)}
+.fd-head{max-width:60ch}
+.fd-eyebrow{display:block;font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--camel-600)}
+.fd-head h3{margin:8px 0 0;font-size:clamp(21px,2.2vw,27px);line-height:1.18;color:var(--navy-900)}
+.fd-head p{margin:7px 0 0;font-size:15px;color:var(--muted)}
+.fd-track{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:14px;margin-top:26px}
+.fd-stage{border:1px solid #dcd8cc;border-radius:12px;padding:18px 16px 16px;background:var(--paper)}
+.fd-stage--ai{border-color:#b6d6c6;background:#eef6f1}
+.fd-stage--out{border-color:#cfe4d8;background:#f6faf7}
+.fd-stage-k{display:flex;align-items:center;gap:8px;font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--camel-600)}
+.fd-n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--camel);color:#fff;font-size:11px;letter-spacing:0}
+.fd-stage h4{margin:11px 0 0;font-size:18px;line-height:1.2;color:var(--navy-900)}
+.fd-stage ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.fd-stage li{background:var(--surface);border:1px solid #e2ded2;border-radius:9px;padding:11px 12px}
+.fd-stage--ai li{border-color:#c8e0d3}
+.fd-stage--out li{border-color:#d5e7dc}
+.fd-stage li.is-final{background:#e4f3ea;border-color:#a9d6bd}
+.fd-stage li b{display:block;font-family:var(--sans);font-size:14px;font-weight:700;color:var(--navy-900)}
+.fd-stage li span{display:block;margin-top:3px;font-size:13px;line-height:1.42;color:var(--muted)}
+.fd-arrow{align-self:center;font-size:26px;line-height:1;color:var(--camel)}
+.fd-impact{margin-top:20px;background:#10261D;border-radius:11px;padding:16px 20px;display:flex;align-items:center;flex-wrap:wrap;gap:10px 26px}
+.fd-impact-k{font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8FD6B4}
+.fd-impact-n{font-size:20px;font-weight:600;color:#fff}
+.fd-impact-n em{font-style:normal;color:#8FD6B4;padding:0 4px}
+.fd-impact-t{font-size:13.5px;color:rgba(255,255,255,.78);max-width:44ch;margin-left:auto}
+@media(max-width:900px){.fd-track{grid-template-columns:1fr}.fd-arrow{transform:rotate(90deg);padding:2px 0}}
+.exlink{display:block;text-decoration:none;background:var(--surface);border:1px solid #dcd8cc;border-radius:12px;overflow:hidden;transition:border-color .18s,transform .18s,box-shadow .18s}
+.exlink:hover{border-color:var(--camel);transform:translateY(-3px);box-shadow:0 12px 28px rgba(16,38,29,.12)}
+.exlink-img{aspect-ratio:16/10;background:var(--paper-2);overflow:hidden}
+.exlink-body{padding:16px 18px 18px}
+.exlink-body .k{font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--camel-600)}
+.exlink-body h4{margin:7px 0 0;font-size:19px;line-height:1.2;color:var(--navy-900)}
+.exlink-body p{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.exlink-go{display:inline-flex;align-items:center;gap:7px;margin-top:13px;font-family:var(--sans);font-size:13.5px;font-weight:600;color:var(--navy-900)}
+.exlink-go em{font-style:normal;color:var(--camel);transition:transform .18s;display:inline-block}
+.exlink:hover .exlink-go em{transform:translateX(4px)}
+</style>
+
+<style>.rx-org{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:24px}.rx-org .o{font-size:14px;font-weight:600;color:var(--navy-900)}.rx-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}.rx-tags li{font-family:var(--mono);font-size:12px;color:var(--ink-soft);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px}.rx-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}@media(max-width:760px){.rx-stats{grid-template-columns:1fr}}.rx-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px}.rx-stat .l{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}.rx-stat .n{font-family:var(--serif);font-weight:420;font-size:clamp(32px,4vw,44px);line-height:1;color:var(--navy-900);letter-spacing:-.01em}.rx-stat p{font-size:14.5px;color:var(--ink-soft);margin:0;line-height:1.5}</style>
+<style>.rx-tags{flex:1 1 auto;min-width:0}.rx-tags li{white-space:nowrap}.cs-back{white-space:nowrap}</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/newsroom.css">
+<style>.cs-toc-wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}.toc-g{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}.toc{position:sticky;top:88px;padding-top:clamp(32px,4vw,48px)}.toc nav{display:flex;flex-direction:column}.toc-k{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:12px 0 10px}.toc a{font-size:15px;font-weight:600;line-height:1.35;color:var(--muted);padding:10px 0 10px 14px;border-left:3px solid var(--paper-3)}.toc a:hover{color:var(--ink)}.toc a.on{color:var(--ink);border-left-color:var(--sig)}.toc-main{min-width:0}.rx-sec{display:grid;gap:16px;padding:clamp(32px,4vw,48px) 0}#challenge{border-top:0}.rx-sec .b p{font-size:17px;color:var(--ink-soft);margin:0 0 16px;line-height:1.65;max-width:64ch;text-wrap:pretty}.rx-sec .modules{margin-top:8px}.ap-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px)}.ap-g>div{border-top:3px solid var(--ink);padding-top:14px}.ap-g .l{display:block;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}.ap-g p{font-size:16px!important}@media(max-width:760px){.ap-g{grid-template-columns:1fr}}.rx-imp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.rx-imp>div{border-top:3px solid var(--ink);padding-top:14px}.rx-imp .l{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.rx-imp p{font-size:16px!important;margin:8px 0 0!important;color:var(--ink)!important}.toc-main .ai-band{padding:clamp(28px,4vw,44px);margin:clamp(32px,4vw,48px) 0}.toc-main .modcard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:1000px){.toc-main .modcard-grid{grid-template-columns:1fr}}@media(max-width:900px){.toc-g{grid-template-columns:1fr}.toc{display:none}}@media(max-width:760px){.rx-imp{grid-template-columns:1fr}}</style><style>.toc-main .flowdiag,.toc-main .ba{margin-top:28px}.toc-main .ba-grid{grid-template-columns:1fr}.ba-h{margin:32px 0 8px;font-size:20px;color:var(--ink)}.ba-list{margin:0 0 12px;padding-left:20px;display:grid;gap:6px}.ba-pair{display:grid;gap:16px}.ba-pair figure{margin:0}.ba-pair figcaption{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}.ba-shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}.toc-main .rx-sec,.toc-main .rx-sec>*,.toc-main .rx-sec .b{min-width:0}@media(max-width:1300px){.toc-main .fd-track{grid-template-columns:1fr}.toc-main .fd-arrow{transform:rotate(90deg);justify-self:center}}</style>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Ann Wilson’s instructional design portfolio: online course development, faculty training, and learning operations.">
+<link rel="stylesheet" href="assets/preview.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+
+<a class="skip-link" href="#top">Skip to main content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="bar">
+    <a class="brand" href="index.html" aria-label="Ann Wilson, home">
+      <span class="mark">Ann Wilson</span>
+      <span class="role">Instructional Designer</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html#about">About</a>
+      <a href="index.html#work">Projects</a>
+      <a href="index.html#praise">Testimonials</a>
+      <a class="nav-cta" href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" tabindex="-1" data-screen-label="AI syllabus rollover">
+
+  <section class="cs-hero">
+    <div class="wrap">
+      <a class="cs-back" href="mcs.html">&larr; Back to MCS at scale</a>
+      <span class="eyebrow reveal">Program operations</span>
+      <h1 class="reveal d1">AI-assisted <em>syllabus rollover</em></h1>
+      
+      
+<div class="rx-stats reveal d2"><div class="rx-stat"><span class="l">Estimated time reduction</span><span class="n">~50%</span><p>Less rollover time per syllabus, based on my experience.</p></div><div class="rx-stat"><span class="l">Source documents</span><span class="n">Approved inputs</span><p>Current template, prior syllabus, and session references.</p></div><div class="rx-stat"><span class="l">Review</span><span class="n">ID + faculty</span><p>I review each draft; faculty confirm course-specific decisions.</p></div></div>
+    </div>
+  </section>
+
+<div class="cs-toc-wrap toc-g"><aside class="toc" aria-label="On this page"><nav><span class="toc-k">On this page</span><a href="#challenge">Challenge</a><a href="#approach">Approach</a><a href="#impact">Results</a></nav></aside><div class="toc-main">
+<section class="rx-sec reveal" id="challenge"><h2>Challenge</h2><div class="b"><p>Each session, MCS syllabi need current dates, course-team information, and approved template language. Course-specific topics, assessments, and grading details also need to carry forward accurately.</p><p>Manual comparison takes time and can make a change easy to miss when it affects several sections of the same syllabus.</p></div></section>
+<section class="rx-sec reveal" id="approach"><h2>Approach</h2><div class="b"><p>I developed an AI-assisted workflow that compares the current MCS template with the prior course syllabus and prepares a new-session draft. It uses the session-date reference to draft date updates and flags missing or conflicting information for review.</p><p>AI works only from sources people maintain, and anything ambiguous is flagged rather than resolved silently. I review every draft for accuracy and consistency, then route it to faculty to confirm course-specific decisions.</p><div class="flowdiag reveal d2">
+        <div class="fd-head"><span class="fd-eyebrow">Process</span><h3>AI-assisted syllabus rollover</h3><p>How approved course sources become a draft for instructional designer and faculty review.</p></div>
+        <div class="fd-track">
+          <div class="fd-stage fd-stage--in">
+            <div class="fd-stage-k"><span class="fd-n">1</span>Human-maintained</div>
+            <h4>Authoritative inputs</h4>
+            <ul>
+              <li><b>Current MCS template</b><span>Formatting, required sections, and current policies</span></li>
+              <li><b>Previous course syllabus</b><span>Topics, assessments, grading, and course team</span></li>
+              <li><b>Official term dates</b><span>Modules, exams, deadlines, and course windows</span></li>
+              <li><b>Current course references</b><span>Instructor, technology, and special decisions</span></li>
+            </ul>
+          </div>
+          <div class="fd-arrow" aria-hidden="true">&rarr;</div>
+          <div class="fd-stage fd-stage--ai">
+            <div class="fd-stage-k"><span class="fd-n">2</span>AI-assisted</div>
+            <h4>Synthesize, build, check</h4>
+            <ul>
+              <li><b>Compare the sources</b><span>Finds changes, conflicts, and content to carry forward</span></li>
+              <li><b>Create the new syllabus</b><span>Builds the new-session draft inside the current template</span></li>
+              <li><b>Run first-pass QA</b><span>Checks dates, missing content, policies, links, and formatting</span></li>
+            </ul>
+          </div>
+          <div class="fd-arrow" aria-hidden="true">&rarr;</div>
+          <div class="fd-stage fd-stage--out">
+            <div class="fd-stage-k"><span class="fd-n">3</span>Human-powered</div>
+            <h4>Validate, decide, deliver</h4>
+            <ul>
+              <li><b>Instructional designer review</b><span>Validates accuracy and formatting, then resolves flagged items</span></li>
+              <li><b>Faculty review</b><span>Confirms course-specific policies, settings, and decisions</span></li>
+              <li class="is-final"><b>Reviewed syllabus</b><span>Prepared for course-team approval before use in Canvas</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="fd-impact"><span class="fd-impact-k">Estimated time reduction</span><span class="fd-impact-n">Approximately <em>50%</em> per syllabus</span><span class="fd-impact-t">Based on my experience. Drafts still require instructional designer review and course-specific faculty decisions.</span></div>
+      </div></div></section>
+<section class="rx-sec reveal" id="impact"><h2>Results</h2><div class="b"><p>I estimate that the workflow reduces rollover time by approximately 50% per syllabus. This is an experience-based estimate, rather than a formal time study. I still check dates, course-specific requirements, links, and formatting before routing the draft to faculty.</p><h3 class="ba-h">The example: CSE 551, Fall A 2026</h3><p>The source example shows a side-angle webcam requirement appearing in two syllabus sections. The comparison brought both locations into the review:</p><ul class="ba-list"><li><b>Exam Reminders:</b> Added instructions for setting up a second, side-angle camera.</li><li><b>Specific Allowances:</b> Added the webcam allowance selection and supported equipment information.</li></ul><p>The draft includes the requirement in both locations so the course team can review the wording and confirm whether it applies. The images illustrate a syllabus revision, rather than a published exam policy.</p><style>.ba{margin-top:28px;display:grid;gap:16px}.ba-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}.ba-steps li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.ba-steps b{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--camel-600);margin-bottom:4px}.ba-steps span{font-size:16px;color:var(--ink)}.ba-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ba-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px}.ba-card h3{margin:0 0 4px;font-size:18px;color:var(--ink)}.ba-loc{font-size:14px;color:var(--ink-soft);margin:0 0 14px}.ba-card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}.ba-card li{font-size:15px;line-height:1.5;color:var(--ink-soft);padding-left:14px;border-left:2px solid var(--line)}.ba-card li.add{background:var(--camel-tint);border-left:4px solid var(--camel-600);color:var(--ink);padding:10px 12px}.ba-tag{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;padding:2px 6px;margin-right:8px}.ba-review{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:16px;color:var(--ink)}.ba-review b{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-right:10px;color:var(--camel-600)}@media(max-width:760px){.ba-steps,.ba-grid{grid-template-columns:1fr}}</style><div class="ba reveal d2">
+
+<div class="ba-grid">
+<div class="ba-card"><h3>Addition 1: Exam reminders</h3><p class="ba-loc">Exam Allowances › Reminders</p><div class="ba-pair"><figure><figcaption>Before: last term's syllabus</figcaption><img class="ba-shot" src="assets/syllabus-before-reminders.png" alt="Previous syllabus, Exam Allowances, Reminders: three reminders about taking the exam in one session, not leaving the testing space, and staying in view of the webcam. No side-angle camera requirement."></figure><figure><figcaption>After: policy text added from the template</figcaption><img class="ba-shot" src="assets/syllabus-crop-reminders.png" alt="New syllabus, same Reminders list with a highlighted fourth bullet added from the template: students must set up a second, side-angle web camera, with a reference to the Setting Up A Side-Angle Camera guide."></figure></div></div>
+<div class="ba-card"><h3>Addition 2: Allowed equipment</h3><p class="ba-loc">Specific Allowances</p><div class="ba-pair"><figure><figcaption>Before: last term's syllabus</figcaption><img class="ba-shot" src="assets/syllabus-before-allowances-v2.png" alt="Previous syllabus, Specific Allowances: on-screen calculator No, handheld scientific calculator Yes, restroom breaks No. No webcam options."></figure><figure><figcaption>After: policy text added from the template</figcaption><img class="ba-shot" src="assets/syllabus-crop-allowances.png" alt="New syllabus, Specific Allowances with highlighted items added from the template: Side-Angle Webcam [Yes/No], external camera, external webcam, and mobile device running iOS 16+ or Android 7.1.1+."></figure></div></div>
+</div>
+
+</div></div></section>
+</div></div>
+
+  <section class="contact cs-next" id="contact">
+    <div class="wrap">
+      <h2 class="display reveal d1" style="margin-top:16px;">Discuss a <em>learning project</em></h2>
+      
+      <div class="links reveal d2">
+        <a class="btn btn--camel" href="mcs.html">Back to MCS at scale <span class="arrow">&rarr;</span></a>
+        <a class="btn btn--ghost" href="mailto:contact@annwilson.io">Email me <span class="arrow">&#8599;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="bar">
+    <span>&copy; <span id="yr"></span> Ann Wilson · Instructional Designer</span>
+    <span style="display:flex; gap:18px;">
+      <a href="index.html">Home</a>
+      <a href="mailto:contact@annwilson.io">Email</a>
+      <a href="#top">Back to top</a>
+    </span>
+  </div>
+</footer>
+
+
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  const head = document.getElementById("siteHead");
+  const onScroll = () => head.classList.toggle("scrolled", window.scrollY > 8);
+  onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+</script>
+<script>(function(){const L=[...document.querySelectorAll(".toc a")],S=L.map(a=>document.querySelector(a.getAttribute("href")));function u(){let i=0;S.forEach((s,k)=>{if(s&&s.getBoundingClientRect().top<200)i=k});L.forEach((a,k)=>a.classList.toggle("on",k===i))}u();addEventListener("scroll",u,{passive:true})})();</script>
+</body>
+</html>

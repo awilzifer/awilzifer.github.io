@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graduate Computer Science Course Operations | Ann Wilson</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/portfolio.css">
+<link rel="stylesheet" href="assets/casestudy.css">
+<style>
+.flowdiag{margin-top:34px;background:var(--surface);border:1px solid #e2ded2;border-radius:14px;padding:clamp(20px,3vw,32px)}
+.fd-head{max-width:60ch}
+.fd-eyebrow{display:block;font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--camel-600)}
+.fd-head h3{margin:8px 0 0;font-size:clamp(21px,2.2vw,27px);line-height:1.18;color:var(--navy-900)}
+.fd-head p{margin:7px 0 0;font-size:15px;color:var(--muted)}
+.fd-track{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:14px;margin-top:26px}
+.fd-stage{border:1px solid #dcd8cc;border-radius:12px;padding:18px 16px 16px;background:var(--paper)}
+.fd-stage--ai{border-color:#b6d6c6;background:#eef6f1}
+.fd-stage--out{border-color:#cfe4d8;background:#f6faf7}
+.fd-stage-k{display:flex;align-items:center;gap:8px;font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--camel-600)}
+.fd-n{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--camel);color:#fff;font-size:11px;letter-spacing:0}
+.fd-stage h4{margin:11px 0 0;font-size:18px;line-height:1.2;color:var(--navy-900)}
+.fd-stage ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.fd-stage li{background:var(--surface);border:1px solid #e2ded2;border-radius:9px;padding:11px 12px}
+.fd-stage--ai li{border-color:#c8e0d3}
+.fd-stage--out li{border-color:#d5e7dc}
+.fd-stage li.is-final{background:#e4f3ea;border-color:#a9d6bd}
+.fd-stage li b{display:block;font-family:var(--sans);font-size:14px;font-weight:700;color:var(--navy-900)}
+.fd-stage li span{display:block;margin-top:3px;font-size:13px;line-height:1.42;color:var(--muted)}
+.fd-arrow{align-self:center;font-size:26px;line-height:1;color:var(--camel)}
+.fd-impact{margin-top:20px;background:#10261D;border-radius:11px;padding:16px 20px;display:flex;align-items:center;flex-wrap:wrap;gap:10px 26px}
+.fd-impact-k{font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8FD6B4}
+.fd-impact-n{font-size:20px;font-weight:600;color:#fff}
+.fd-impact-n em{font-style:normal;color:#8FD6B4;padding:0 4px}
+.fd-impact-t{font-size:13.5px;color:rgba(255,255,255,.78);max-width:44ch;margin-left:auto}
+@media(max-width:900px){.fd-track{grid-template-columns:1fr}.fd-arrow{transform:rotate(90deg);padding:2px 0}}
+.exlink{display:block;text-decoration:none;background:var(--surface);border:1px solid #dcd8cc;border-radius:12px;overflow:hidden;transition:border-color .18s,transform .18s,box-shadow .18s}
+.exlink:hover{border-color:var(--camel);transform:translateY(-3px);box-shadow:0 12px 28px rgba(16,38,29,.12)}
+.exlink-img{aspect-ratio:16/10;background:var(--paper-2);overflow:hidden}
+.exlink-img--mini{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#eef6f1;padding:16px 12px}
+.minidiag{display:flex;align-items:center;gap:7px;max-width:100%}
+.minidiag .ms{display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--surface);border:1px solid #cfe4d8;border-radius:9px;padding:10px 8px;font-family:var(--sans);font-size:11.5px;font-weight:600;color:var(--navy-900);flex:1 1 0;min-width:0;text-align:center;white-space:nowrap}
+.minidiag .ms b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#dbeee4;color:var(--camel-600);font-size:12px}
+.minidiag .ms--ai{background:var(--camel);border-color:var(--camel)}
+.minidiag .ms--ai,.minidiag .ms--ai b{color:#fff}
+.minidiag .ms--ai b{background:rgba(255,255,255,.22)}
+.minidiag i{font-style:normal;color:var(--camel);font-size:14px;flex:0 0 auto}
+.minidiag-t{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.05em;color:var(--camel-600)}
+.exlink-body{padding:16px 18px 18px}
+.exlink-body .k{font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--camel-600)}
+.exlink-body h4{margin:7px 0 0;font-size:19px;line-height:1.2;color:var(--navy-900)}
+.exlink-body p{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.exlink-go{display:inline-flex;align-items:center;gap:7px;margin-top:13px;font-family:var(--sans);font-size:13.5px;font-weight:600;color:var(--navy-900)}
+.exlink-go em{font-style:normal;color:var(--camel);transition:transform .18s;display:inline-block}
+.exlink:hover .exlink-go em{transform:translateX(4px)}
+</style>
+
+<style>.gx{display:grid;gap:10px;margin:14px 0 16px}.gx dt{font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--camel-600)}.gx dd{margin:2px 0 0;font-size:14px;line-height:1.45;color:var(--ink-2,var(--ink));text-wrap:pretty}.cs-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center;margin-top:8px}.cs-hero-media{min-height:0;height:auto;aspect-ratio:3/2;align-self:center}@media(max-width:900px){.cs-hero-grid{grid-template-columns:1fr;gap:28px}.cs-hero-media{min-height:0;height:auto;aspect-ratio:3/2}}</style>
+<style>.rx-org{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:24px}.rx-org .o{font-size:14px;font-weight:600;color:var(--navy-900)}.rx-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}.rx-tags li{font-family:var(--mono);font-size:12px;color:var(--ink-soft);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px}.rx-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}@media(max-width:760px){.rx-stats{grid-template-columns:1fr}}.rx-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px}.rx-stat .l{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}.rx-stat .n{font-family:var(--serif);font-weight:420;font-size:clamp(32px,4vw,44px);line-height:1;color:var(--navy-900);letter-spacing:-.01em}.rx-stat p{font-size:14.5px;color:var(--ink-soft);margin:0;line-height:1.5}</style>
+<style>@media(max-width:640px){.modules{grid-template-columns:1fr!important}}</style>
+<style>.rx-tags{flex:1 1 auto;min-width:0}.rx-tags li{white-space:nowrap}.cs-back{white-space:nowrap}</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/newsroom.css">
+<style>.cs-toc-wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}.toc-g{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}.toc{position:sticky;top:88px;padding-top:clamp(32px,4vw,48px)}.toc nav{display:flex;flex-direction:column}.toc-k{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:12px 0 10px}.toc a{font-size:15px;font-weight:600;line-height:1.35;color:var(--muted);padding:10px 0 10px 14px;border-left:3px solid var(--paper-3)}.toc a:hover{color:var(--ink)}.toc a.on{color:var(--ink);border-left-color:var(--sig)}.toc-main{min-width:0}.rx-sec{display:grid;gap:16px;padding:clamp(32px,4vw,48px) 0}#challenge{border-top:0}.rx-sec .b p{font-size:17px;color:var(--ink-soft);margin:0 0 16px;line-height:1.65;max-width:64ch;text-wrap:pretty}.rx-sec .modules{margin-top:8px}.ap-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px)}.ap-g>div{border-top:3px solid var(--ink);padding-top:14px}.ap-g .l{display:block;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}.ap-g p{font-size:16px!important}@media(max-width:760px){.ap-g{grid-template-columns:1fr}}.rx-imp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.rx-imp>div{border-top:3px solid var(--ink);padding-top:14px}.rx-imp .l{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.rx-imp p{font-size:16px!important;margin:8px 0 0!important;color:var(--ink)!important}.toc-main .ai-band{padding:clamp(28px,4vw,44px);margin:clamp(32px,4vw,48px) 0}.toc-main .modcard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:1000px){.toc-main .modcard-grid{grid-template-columns:1fr}}@media(max-width:900px){.toc-g{grid-template-columns:1fr}.toc{display:none}}@media(max-width:760px){.rx-imp{grid-template-columns:1fr}}</style>
+<style>.module .mnew{display:inline-block;vertical-align:middle;margin-left:10px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--ink);padding:4px 8px;line-height:1.2;white-space:nowrap}</style>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Ann Wilson’s instructional design portfolio: online course development, faculty training, and learning operations.">
+<link rel="stylesheet" href="assets/preview.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+
+<a class="skip-link" href="#top">Skip to main content</a>
+
+<header class="site-head" id="siteHead">
+  <div class="bar">
+    <a class="brand" href="index.html" aria-label="Ann Wilson, home">
+      <span class="mark">Ann Wilson</span>
+      <span class="role">Instructional Designer</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html#about">About</a>
+      <a href="index.html#work">Projects</a>
+      <a href="index.html#praise">Testimonials</a>
+      <a class="nav-cta" href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" tabindex="-1" data-screen-label="Coursera to Canvas case study">
+
+  <!-- HERO -->
+  <section class="cs-hero">
+    <div class="wrap">
+      <a class="cs-back" href="index.html#work"><span>&larr;</span> Back to all projects</a>
+      <div class="cs-hero-grid">
+      <div class="cs-hero-copy">
+      <span class="eyebrow reveal">Program operations</span>
+      <h1 class="reveal d1">Coordinating graduate <em>computer science courses</em></h1>
+<p class="reveal d2" style="font-size:clamp(17px,1.8vw,20px);line-height:1.55;color:var(--ink-soft);max-width:52ch;margin:20px 0 0;text-wrap:pretty">I support ASU’s online Master of Computer Science courses from one term to the next. I onboard faculty, coordinate course updates and launch checks, and help resolve issues during delivery.</p>
+      
+
+      </div>
+      <div class="cs-hero-media reveal d2"><img src="assets/mcs-canvas-dashboard-dark.png" alt="Laptop showing a Canvas dashboard with four MCS courses: CSE 579, CSE 576, CSE 598, and CSE 511" style="display:block;width:100%;height:100%;object-fit:contain"></div>
+      </div>
+<div class="rx-stats reveal d2"><div class="rx-stat"><span class="l">Annual support</span><span class="n">15 courses</span><p>Graduate courses I support across the year.</p></div><div class="rx-stat"><span class="l">Launch cycles</span><span class="n">4 per year</span><p>I coordinate term launches with faculty and technical teams.</p></div><div class="rx-stat"><span class="l">Courses per term</span><span class="n">3–4 courses</span><p>I onboard faculty and coordinate course updates and launch checks.</p></div></div>
+
+    </div>
+  </section>
+
+
+<div class="cs-toc-wrap toc-g"><aside class="toc" aria-label="On this page"><nav><span class="toc-k">On this page</span><a href="#challenge">Challenge</a><a href="#approach">Approach</a><a href="#impact">Results</a></nav></aside><div class="toc-main">
+<section class="rx-sec reveal" id="challenge"><h2>Challenge</h2><div class="b"><p>Graduate computer science courses combine technical content, specialized learning tools, and assessments that need careful configuration. Each term brings revisions, new teaching teams, and deadlines that depend on faculty, instructional design, and technical support.</p><p>The work is to keep those dependencies visible while giving learners clear course structures and reliable access to the tools they need.</p></div></section>
+<section class="rx-sec reveal" id="approach"><h2>Approach</h2><div class="b"><p>At the start of each term, I help faculty get oriented to their Canvas courses and clarify what needs review. I track changes, owners, and deadlines and work with faculty and technical teams to prepare courses for launch.</p><p>During delivery, I maintain course materials and assessments, help troubleshoot access and learning tools, and document revisions for the next term.</p><p>Shared templates and course-team guidance give faculty a starting point for term preparation and make course-specific decisions easier to track.</p></div></section>
+<section class="cs-section ai-band" id="ai"><div class="rx-sec" style="border-top:0;padding:0"><h3 style="color:#fff;margin:0;font-size:clamp(24px,2.6vw,32px)">AI-assisted term preparation</h3><div class="b"><p style="color:rgba(255,255,255,.82)">I use AI to prepare syllabus and faculty-message drafts from approved templates and course references. I review the output, resolve conflicting information, and bring course-specific decisions back to faculty. The two examples below show how that review is built into the work.</p></div></div>
+<div class="modcard-grid reveal d2" style="margin-top:22px">
+<a class="exlink" href="syllabus-rollover.html">
+          <div class="exlink-img exlink-img--mini"><div class="minidiag"><span class="ms"><b>1</b>Inputs</span><i>&rarr;</i><span class="ms ms--ai"><b>2</b>AI&nbsp;build</span><i>&rarr;</i><span class="ms ms--out"><b>3</b>Review</span></div><span class="minidiag-t">About 50% less prep time per syllabus</span></div>
+          <div class="exlink-body"><div class="k">Process</div><h4>AI-assisted syllabus rollover</h4><dl class="gx"><dt>Purpose</dt><dd>Roll every syllabus into the current template each term.</dd><dt>My approach</dt><dd>AI merges the prior syllabus into the current template; I review every draft before it goes to faculty.</dd><dt>Result</dt><dd>Approximately 50% less rollover time per syllabus, based on my estimate.</dd></dl><span class="exlink-go">View example <em>&rarr;</em></span></div>
+        </a>
+<a class="exlink" href="faculty-communication.html">
+          <div class="exlink-img exlink-img--mini"><div class="minidiag"><span class="ms"><b>1</b>Sources</span><i>&rarr;</i><span class="ms ms--ai"><b>2</b>AI&nbsp;draft</span><i>&rarr;</i><span class="ms ms--out"><b>3</b>Send</span></div><span class="minidiag-t">Sheets &amp; calendar &rarr; faculty inbox</span></div>
+          <div class="exlink-body"><div class="k">Sample build</div><h4>Faculty communication</h4><dl class="gx"><dt>Purpose</dt><dd>Send accurate, course-specific term messages to faculty.</dd><dt>My approach</dt><dd>AI drafts from the roster, calendar, and approved templates; I edit and send.</dd><dt>Result</dt><dd>Course-specific drafts are ready for my review and follow-up.</dd></dl><span class="exlink-go">View example <em>&rarr;</em></span></div>
+        </a>
+</div></section>
+<section class="rx-sec reveal" id="impact"><h2>Results</h2><div class="b"><ul class="portfolio-results"><li><strong>Approximately 300 annual course enrollments supported</strong> through maintenance, faculty support, assessment updates, and troubleshooting.</li><li>Documented workflows give course teams a shared reference for onboarding, term preparation, and follow-up.</li><li><strong>Approximately 50% less syllabus rollover time per course,</strong> based on my estimate. Human review remains part of each draft.</li><li>Earlier in the program, I coordinated the migration of six MCS courses from Coursera to Canvas, adapting content, assessments, and learning tools for the new platform.</li></ul></div><h3 style="margin:32px 0 4px;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)">Selected course work</h3><div class="modules reveal d1" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div class="module"><span class="mn">CSE 576</span><span class="mt">Topics in Natural Language Processing <span class="mnew">New development</span></span></div>
+        <div class="module"><span class="mn">CSE 598</span><span class="mt">Special Topics: Agentic AI <span class="mnew">New development</span></span></div>
+        <div class="module"><span class="mn">CSE 598</span><span class="mt">Introduction to Deep Learning <span class="mnew">New development</span></span></div>
+        <div class="module"><span class="mn">CSE 575</span><span class="mt">Statistical Machine Learning</span></div>
+        <div class="module"><span class="mn">CSE 598</span><span class="mt">Deep Learning in Visual Computing</span></div>
+        <div class="module"><span class="mn">CSE 539</span><span class="mt">Applied Cryptography</span></div>
+        <div class="module"><span class="mn">CSE 548</span><span class="mt">Advanced Computer Network Security</span></div>
+        <div class="module"><span class="mn">CSE 535</span><span class="mt">Mobile Computing</span></div>
+        <div class="module"><span class="mn">CSE 511</span><span class="mt">Data Processing at Scale</span></div>
+        <div class="module"><span class="mn">CSE 579</span><span class="mt">Knowledge Representation &amp; Reasoning</span></div>
+        <div class="module"><span class="mn">CSE 551</span><span class="mt">Foundations of Algorithms</span></div>
+        <div class="module"><span class="mn">CSE 531</span><span class="mt">Distributed &amp; Multiprocessor Operating Systems</span></div>
+        <div class="module"><span class="mn">CSE 598</span><span class="mt">Advanced Software Analysis &amp; Design</span></div>
+        <div class="module"><span class="mn">CSE 566</span><span class="mt">Software Project, Process &amp; Quality Management</span></div>
+        <div class="module"><span class="mn">MCS</span><span class="mt">Learner &amp; degree-seeking onboarding courses</span></div>
+</div></section>
+</div></div>
+
+  <section class="contact cs-next" id="contact">
+    <div class="wrap">
+      <h2 class="display reveal d1" style="margin-top:16px;">Discuss a <em>learning project</em></h2>
+      <div class="links reveal d2">
+        <a class="btn btn--camel" href="index.html#work">Back to all projects <span class="arrow">&rarr;</span></a>
+        <a class="btn btn--ghost" href="mailto:contact@annwilson.io">Email me <span class="arrow">&#8599;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="bar">
+    <span>&copy; <span id="yr"></span> Ann Wilson · Instructional Designer</span>
+    <span style="display:flex; gap:18px;">
+      <a href="index.html">Home</a>
+      <a href="mailto:contact@annwilson.io">Email</a>
+      <a href="#top">Back to top</a>
+    </span>
+  </div>
+</footer>
+
+
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  const head = document.getElementById("siteHead");
+  const onScroll = () => head.classList.toggle("scrolled", window.scrollY > 8);
+  onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+</script>
+<script>(function(){const L=[...document.querySelectorAll(".toc a")],S=L.map(a=>document.querySelector(a.getAttribute("href")));function u(){let i=0;S.forEach((s,k)=>{if(s&&s.getBoundingClientRect().top<200)i=k});L.forEach((a,k)=>a.classList.toggle("on",k===i))}u();addEventListener("scroll",u,{passive:true})})();</script>
+</body>
+</html>

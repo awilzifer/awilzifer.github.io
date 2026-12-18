@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ann Wilson | Instructional Design Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0c;--ink-2:#17181a;--paper:#fff;--rule:#d9d9d6;--rule-d:#2c2d30;--mute:#5d5f63;--mute-d:#a3a5aa;--sig:oklch(0.89 0.2 125);--sig-ink:oklch(0.48 0.14 135);--sans:"Archivo",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:none}a:hover{color:var(--sig-ink)}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+.cond{font-stretch:68%}
+.k{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.top{background:var(--ink);color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--rule-d)}
+.top .w{display:flex;align-items:center;gap:24px;height:56px}
+.mark{font-weight:900;font-stretch:72%;font-size:24px;letter-spacing:-.01em;color:#fff;text-transform:uppercase}
+.mark span{color:var(--sig)}
+.top nav{display:flex;gap:22px;margin-left:auto;align-items:center}
+.top nav a{color:#fff;font-size:14px;font-weight:600}.top nav a:hover{color:var(--sig)}
+.top nav .cta{background:var(--sig);color:var(--ink);padding:7px 14px}.top nav .cta:hover{color:var(--ink);background:#fff}
+@media(max-width:640px){.top nav a:not(.cta){display:none}}
+.tick{background:var(--ink-2);color:#fff;border-bottom:1px solid var(--rule-d);overflow:hidden;white-space:nowrap}
+.tick-run{display:inline-flex;gap:0;animation:run 48s linear infinite}
+.tick:hover .tick-run{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.tick-run{animation:none}}
+@keyframes run{to{transform:translateX(-50%)}}
+.tick-i{display:inline-flex;align-items:baseline;gap:10px;padding:10px 22px;border-right:1px solid var(--rule-d);font-family:var(--mono);font-size:12.5px}
+.tick-i .l{color:var(--mute-d);text-transform:uppercase;letter-spacing:.06em}
+.tick-i .v{font-weight:600;color:#fff}
+.tick-i .d{color:var(--sig)}
+.hero{background:var(--ink);color:#fff;padding:clamp(40px,6vw,80px) 0 clamp(40px,6vw,72px)}
+.hero-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr);gap:clamp(28px,5vw,64px);align-items:end}
+@media(max-width:860px){.hero-g{grid-template-columns:1fr}}
+.hero .k{color:var(--sig);display:flex;gap:12px;align-items:center}
+.hero .k i{width:8px;height:8px;background:var(--sig);border-radius:50%;display:inline-block}
+.hero h1{font-weight:800;font-stretch:66%;font-size:clamp(46px,7.4vw,104px);line-height:.92;letter-spacing:-.015em;margin:18px 0 0;text-transform:none;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--sig)}
+.hero .dek{font-size:clamp(17px,1.8vw,20px);color:#d6d7da;max-width:58ch;margin:24px 0 0;text-wrap:pretty}
+.hero .by{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;padding-top:16px;border-top:1px solid var(--rule-d);color:var(--mute-d)}
+.port{border:1px solid var(--rule-d);background:var(--ink-2)}
+.port image-slot{display:block;width:100%;aspect-ratio:4/5}
+.port figcaption{font-family:var(--mono);font-size:11px;color:var(--mute-d);padding:8px 10px;border-top:1px solid var(--rule-d)}
+@media(max-width:860px){.port{max-width:320px}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:12px 18px;border:1px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.btn-s{background:var(--sig);color:var(--ink)}.btn-s:hover{background:#fff;color:var(--ink)}
+.btn-o{border-color:#fff;color:#fff}.btn-o:hover{background:#fff;color:var(--ink)}
+.data{border-bottom:1px solid var(--rule)}
+.data-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.data-g{grid-template-columns:1fr}}
+.dc{display:flex;flex-direction:column;gap:8px;padding:28px clamp(16px,2.4vw,28px);border-left:1px solid var(--rule);color:var(--ink)}
+.dc:first-child{border-left:0;padding-left:0}
+@media(max-width:760px){.dc{border-left:0;border-top:1px solid var(--rule);padding-left:0}.dc:first-child{border-top:0}}
+.dc:hover{color:var(--ink);background:#f6f6f3}
+.dc .k{color:var(--mute)}
+.dc .n{font-family:var(--mono);font-weight:600;font-size:clamp(36px,4.4vw,54px);line-height:1;letter-spacing:-.02em}
+.dc .n small{font-size:.42em;color:var(--sig-ink);margin-left:8px;letter-spacing:0}
+.dc h3{font-weight:700;font-size:17px;margin:4px 0 0}
+.dc p{margin:0;font-size:14.5px;color:var(--mute)}
+.sec{padding:clamp(44px,6vw,80px) 0}
+.sh{display:flex;align-items:baseline;gap:16px;border-top:4px solid var(--ink);padding-top:12px;margin-bottom:28px}
+.sh h2{font-weight:800;font-stretch:70%;font-size:clamp(28px,3.4vw,40px);line-height:1;margin:0;text-transform:uppercase;letter-spacing:-.005em}
+.sh .k{color:var(--mute);margin-left:auto}
+.news{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0}
+@media(max-width:900px){.news{grid-template-columns:1fr}}
+.lead{padding-right:clamp(20px,3vw,36px);border-right:1px solid var(--rule);color:var(--ink);display:block}
+@media(max-width:900px){.lead{padding-right:0;border-right:0;padding-bottom:28px;border-bottom:1px solid var(--rule)}}
+.lead:hover{color:var(--ink)}.lead:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.lead .img{aspect-ratio:16/9;background:var(--ink);overflow:hidden}
+.lead .img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.lead:hover .img img{transform:scale(1.03)}
+.lead .k{color:var(--sig-ink);margin-top:18px;display:block}
+.lead h3{font-weight:800;font-stretch:72%;font-size:clamp(32px,4vw,52px);line-height:.98;margin:8px 0 0;letter-spacing:-.01em;text-wrap:balance}
+.lead p{font-size:18px;color:#333;margin:14px 0 0;max-width:62ch;text-wrap:pretty}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.meta b{color:var(--ink);font-weight:600}
+.side{display:flex;flex-direction:column;padding-left:clamp(20px,3vw,36px)}
+@media(max-width:900px){.side{padding-left:0}}
+.side .lbl{color:var(--mute);padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.si{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--rule);color:var(--ink)}
+.si:hover{color:var(--ink)}.si:hover h4{text-decoration:underline;text-underline-offset:3px}
+.si .no{font-family:var(--mono);font-weight:600;font-size:22px;line-height:1;color:var(--sig-ink)}
+.si .k{color:var(--mute);font-size:10.5px}
+.si h4{font-weight:800;font-stretch:78%;font-size:23px;line-height:1.05;margin:6px 0 0}
+.si p{margin:6px 0 0;font-size:14.5px;color:var(--mute)}
+.an{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,5vw,64px);align-items:start}
+@media(max-width:860px){.an{grid-template-columns:1fr}}
+.an .pull{font-weight:800;font-stretch:70%;font-size:clamp(30px,3.6vw,46px);line-height:.98;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.an .pull em{font-style:normal;background:var(--sig);padding:0 .08em}
+.an p{font-size:18px;color:#333;margin:0;text-wrap:pretty}
+.op{background:#f4f4f1}
+.op-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+@media(max-width:820px){.op-g{grid-template-columns:1fr}}
+.q{margin:0;padding:8px clamp(20px,3vw,36px) 8px 0;display:flex;flex-direction:column;gap:18px}
+.q+.q{border-left:1px solid var(--rule);padding-left:clamp(20px,3vw,36px)}
+@media(max-width:820px){.q+.q{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:28px;margin-top:20px}}
+.q blockquote{margin:0;font-size:clamp(19px,1.9vw,23px);line-height:1.4;font-weight:500;text-wrap:pretty}
+.q blockquote::before{content:"\201C";display:block;font-weight:900;font-size:64px;line-height:.6;color:var(--sig-ink);margin-bottom:8px}
+.q figcaption b{display:block;font-weight:800;font-size:15px}
+.q figcaption span{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.end{background:var(--ink);color:#fff;padding:clamp(56px,8vw,110px) 0;text-align:center}
+.end .k{color:var(--sig)}
+.end h2{font-weight:800;font-stretch:66%;font-size:clamp(40px,6.4vw,88px);line-height:.94;margin:14px auto 0;max-width:16ch;letter-spacing:-.015em;text-wrap:balance}
+.end p{color:#d6d7da;font-size:18px;max-width:52ch;margin:20px auto 0}
+.end .btns{justify-content:center}
+.foot{background:var(--ink);color:var(--mute-d);border-top:1px solid var(--rule-d);font-family:var(--mono);font-size:12px}
+.foot .w{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;padding-top:20px;padding-bottom:20px}
+.foot a{color:var(--mute-d)}.foot a:hover{color:var(--sig)}
+.mark-t{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute-d,#a3a5a9);padding-left:16px;border-left:1px solid var(--rule-d,#333)}@media(max-width:1000px){.mark-t{display:none}}</style>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Ann Wilson’s instructional design portfolio: online course development, faculty training, and learning operations.">
+<link rel="stylesheet" href="assets/preview.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to main content</a>
+<header class="top">
+<div class="w">
+<a class="mark" href="#top" aria-label="Ann Wilson, home">Ann Wilson<span>.</span></a><span class="mark-t">Instructional Design · Project Management · AI-Assisted Workflows</span>
+<nav aria-label="Primary"><a href="#about">About</a><a href="#work">Projects</a><a href="#praise">Testimonials</a><a class="cta" href="mailto:contact@annwilson.io">Contact</a></nav>
+</div>
+</header>
+<main id="top" tabindex="-1">
+<section class="hero" data-screen-label="Hero">
+<div class="w hero-g">
+<div>
+<h1>Learning design, <em>from concept to launch.</em></h1>
+<p class="dek">Online courses, faculty training, and the processes that support delivery.</p>
+</div>
+
+</div>
+</section>
+<section class="sec" id="about" style="padding:clamp(28px,3.5vw,44px) 0" data-screen-label="About">
+<div class="w">
+<div class="sh" style="border-top:0;padding-top:0;margin-bottom:16px"><h2>About</h2></div>
+<div class="an">
+<p>I'm an instructional designer with 14+ years across classroom teaching, instructional technology, and higher education. I bring experience with both the learning itself and the work required to build, launch, and maintain it.</p>
+<p>At ASU EdPlus, I partner with faculty and technical teams on graduate online courses in law and computer science. My work spans assessment design, Canvas development, course launches, and ongoing support.</p>
+<p>I start by working with faculty to define the course outcomes. We consider what knowledge learners need to build, how their understanding and critical thinking should develop, and how they can apply what they learn. I align practice, feedback, and assessment with those outcomes so learners can build on what they know and show their progress over time. Clear instructions and accessibility review are part of that work throughout development.</p>
+<p>I also develop AI-assisted workflows for recurring production tasks. I review the drafts, resolve questions with the course team, and keep instructional and policy decisions with the people responsible for them.</p>
+</div>
+</div>
+</section>
+<section class="sec" id="work" data-screen-label="Selected work">
+<div class="w">
+<div class="sh"><h2>Selected projects</h2></div>
+<div class="news">
+<a class="lead" href="law-729.html">
+<div class="img"><img src="artifacts/guided-research-lexis-westlaw/assets/stock-image.jpg" alt="Preview of the guided-research module: a legal-research workspace"></div>
+<span class="k">Course design</span>
+<h3>LAW 729: Foundations of Legal Research</h3>
+<p>A Canvas course that gives online law learners guided practice finding, evaluating, and using legal authority in Westlaw and Lexis+.</p>
+</a>
+<div class="side">
+<span class="k lbl">More projects</span>
+<a class="si" href="mcs.html"><span class="no">02</span><div><span class="k">Program operations</span><h4>Graduate computer science course operations</h4><p>Faculty onboarding, term launches, and ongoing course maintenance for ASU’s online Master of Computer Science program.</p></div></a>
+<a class="si" href="unlv.html"><span class="no">03</span><div><span class="k">Faculty development</span><h4>Practical rubric and gradebook training</h4><p>A UNLV webinar and follow-up cohorts that supported faculty in creating outcome-aligned rubrics and using the Canvas gradebook.</p></div></a>
+
+</div>
+</div>
+</div>
+</section>
+<section class="sec op" id="praise" data-screen-label="Testimonials">
+<div class="w">
+<div class="sh"><h2>From collaborators</h2></div>
+<div class="op-g">
+<figure class="q"><blockquote>Ann has consistently hit her pre-course launch milestones and timelines, and continues to be a model for reporting, tracking, and reflective thinking. She applies 360-degree sight when problem-solving and invites key collaborators into the process.</blockquote><figcaption><b>Erica Bailin</b><span>Instructional Design Lead, ASU EdPlus</span></figcaption></figure>
+<figure class="q"><blockquote>Huge thanks to Ann for her proactive planning of the JD courses! She does a fantastic job elevating what needs attention and making sure every detail is covered. Her thoughtful feedback and documentation make this project so much stronger.</blockquote><figcaption><b>Rockell Schmidt</b><span>JD program lead, ASU EdPlus</span></figcaption></figure>
+</div>
+</div>
+</section>
+<section class="end" id="contact" data-screen-label="Contact">
+<div class="w">
+<h2>Have a learning project in mind?</h2>
+<div class="btns"><a class="btn btn-s" href="mailto:contact@annwilson.io">Email me &rarr;</a><a class="btn btn-o" href="https://www.linkedin.com/in/awilsonlv/" target="_blank" rel="noopener">LinkedIn &#8599;</a></div>
+</div>
+</section>
+</main>
+<footer class="foot"><div class="w"><span>&copy; 2026 Ann Wilson · Instructional Designer</span><span style="display:flex;gap:18px"><a href="mailto:contact@annwilson.io">Email</a><a href="#work">Projects</a><a href="https://www.linkedin.com/in/awilsonlv/" target="_blank" rel="noopener">LinkedIn</a></span></div></footer>
+
+</body>
+</html>
