@@ -93,15 +93,32 @@ a{color:var(--ink);text-decoration:none}a:hover{color:var(--sig-ink)}
 .an .pull em{font-style:normal;background:var(--sig);padding:0 .08em}
 .an p{font-size:18px;color:#333;margin:0;text-wrap:pretty}
 .op{background:#f4f4f1}
-.op-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
-@media(max-width:820px){.op-g{grid-template-columns:1fr}}
-.q{margin:0;padding:8px clamp(20px,3vw,36px) 8px 0;display:flex;flex-direction:column;gap:18px}
-.q+.q{border-left:1px solid var(--rule);padding-left:clamp(20px,3vw,36px)}
-@media(max-width:820px){.q+.q{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:28px;margin-top:20px}}
-.q blockquote{margin:0;font-size:clamp(19px,1.9vw,23px);line-height:1.4;font-weight:500;text-wrap:pretty}
-.q blockquote::before{content:"\201C";display:block;font-weight:900;font-size:64px;line-height:.6;color:var(--sig-ink);margin-bottom:8px}
-.q figcaption b{display:block;font-weight:800;font-size:15px}
-.q figcaption span{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.op .sh{flex-wrap:wrap;align-items:center;gap:10px 20px}
+.op .sh p{margin:0 0 0 auto}
+.op-controls:not([hidden]){display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:22px}
+.op-controls button{font:600 15px var(--sans);background:transparent;border:1px solid #666863;color:var(--ink);padding:0 16px;min-height:44px;border-radius:30px;cursor:pointer}
+.op-controls .next{background:var(--ink);color:white}
+.op-controls button:hover{background:var(--sig);color:var(--ink);border-color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.op-controls button{transition:none}}
+
+
+.op-controls span{font:500 14px var(--mono);margin:0 8px}
+.op-g{display:grid;gap:28px}
+.op-g.browsable .q{grid-area:1/1}
+.q{margin:0;display:grid;grid-template-columns:minmax(155px,22%) 1fr;grid-template-rows:1fr auto;gap:15px 14px}
+.q figcaption{grid-column:2;display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap}
+.q figcaption strong{font-size:17px}
+.q figcaption span{color:#515459;font-size:16px}
+.q h3{margin:6px 0 0;color:var(--sig-ink)}
+.q blockquote{margin:0;max-width:51ch;font-size:clamp(21px,2.4vw,31px);line-height:1.36;letter-spacing:-.012em;font-weight:500;text-wrap:pretty}
+.op-controls{padding-left:calc(22% + 14px)}
+@media(max-width:740px){
+ .q{grid-template-columns:1fr;grid-template-rows:auto 1fr auto}.q figcaption{grid-column:1}.op .sh p{margin-left:0;width:100%}
+ .op-controls{padding-left:0}.op-controls button{padding:0 11px}
+ .op-controls span{margin:0 6px}.op-controls:not([hidden]){gap:6px}
+}
+
+@media print{.op-controls:not([hidden]){display:none}.op-g.browsable .q{grid-area:auto;visibility:visible!important}}
 .end{background:var(--ink);color:#fff;padding:clamp(56px,8vw,110px) 0;text-align:center}
 .end .k{color:var(--sig)}
 .end h2{font-weight:800;font-stretch:66%;font-size:clamp(40px,6.4vw,88px);line-height:.94;margin:14px auto 0;max-width:16ch;letter-spacing:-.015em;text-wrap:balance}
@@ -164,15 +181,51 @@ a{color:var(--ink);text-decoration:none}a:hover{color:var(--sig-ink)}
 </div>
 </div>
 </section>
-<section class="sec op" id="praise" data-screen-label="Testimonials">
+<section class="sec op" id="praise" data-screen-label="Testimonials" aria-labelledby="praise-heading">
 <div class="w">
-<div class="sh"><h2>From collaborators</h2></div>
-<div class="op-g">
-<figure class="q"><blockquote>Ann has consistently hit her pre-course launch milestones and timelines, and continues to be a model for reporting, tracking, and reflective thinking. She applies 360-degree sight when problem-solving and invites key collaborators into the process.</blockquote><figcaption><b>Erica Bailin</b><span>Instructional Design Lead, ASU EdPlus</span></figcaption></figure>
-<figure class="q"><blockquote>Huge thanks to Ann for her proactive planning of the JD courses! She does a fantastic job elevating what needs attention and making sure every detail is covered. Her thoughtful feedback and documentation make this project so much stronger.</blockquote><figcaption><b>Rockell Schmidt</b><span>JD program lead, ASU EdPlus</span></figcaption></figure>
+<div class="sh"><h2 id="praise-heading">From collaborators</h2><p class="k">ASU SUN Award excerpts</p></div>
+<div class="op-g" id="awards" aria-live="polite" aria-atomic="true">
+<figure class="q"><h3 class="k">Mentoring</h3><blockquote>“You model so well what meaningful asynchronous engagement can look like where you create opportunities for others to participate, contribute, and feel connected.”</blockquote><figcaption><strong>Erica B.</strong><span>Instructional Design Lead</span></figcaption></figure>
+<figure class="q"><h3 class="k">Course planning</h3><blockquote>“She does a fantastic job elevating what needs attention and making sure every detail is covered.”</blockquote><figcaption><strong>Rockell S.</strong><span>Project Manager</span></figcaption></figure>
+<figure class="q"><h3 class="k">Learner support</h3><blockquote>“She has provided exemplary service and stayed abreast of opportunities to support global learners and the course team.”</blockquote><figcaption><strong>Erica B.</strong><span>Instructional Design Lead</span></figcaption></figure>
+<figure class="q"><h3 class="k">Problem solving</h3><blockquote>“Thank you Ann for making quick work of the fair-use license and reaching out to different points of contact.”</blockquote><figcaption><strong>Cynthia P.</strong><span>Instructional Designer</span></figcaption></figure>
+<figure class="q"><h3 class="k">Collaboration</h3><blockquote>“She applies 360 degree sight when problem-solving and invites key collaborators into the process.”</blockquote><figcaption><strong>Erica B.</strong><span>Instructional Design Lead</span></figcaption></figure>
+<figure class="q"><h3 class="k">Hiring</h3><blockquote>“Thank you for volunteering and serving on our instructional design assistants hiring team.”</blockquote><figcaption><strong>Erica B.</strong><span>Instructional Design Lead</span></figcaption></figure>
+<figure class="q"><h3 class="k">Teamwork</h3><blockquote>“She has also been offering to take on additional tasks during a time of transition when extra eyes and hands are so greatly needed.”</blockquote><figcaption><strong>Erica B.</strong><span>Instructional Design Lead</span></figcaption></figure>
+</div>
+<div class="op-controls" hidden>
+<button type="button" class="prev" aria-label="Previous testimonial">Previous</button>
+<span class="position"></span>
+<button type="button" class="next" aria-label="Next testimonial">Next</button>
 </div>
 </div>
 </section>
+<script>
+(() => {
+  const section = document.querySelector('#praise');
+  const list = section.querySelector('#awards');
+  const slides = [...list.children];
+  const controls = section.querySelector('.op-controls');
+  const position = controls.querySelector('.position');
+  let index = 0;
+  function move(step) {
+    index = (index + step + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.style.visibility = i === index ? 'visible' : 'hidden');
+    position.textContent = (index + 1) + ' of ' + slides.length;
+  }
+  list.classList.add('browsable');
+  move(0);
+  controls.hidden = false;
+  controls.querySelector('.prev').onclick = () => move(-1);
+  controls.querySelector('.next').onclick = () => move(1);
+  controls.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      move(e.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+})();
+</script>
 <section class="end" id="contact" data-screen-label="Contact">
 <div class="w">
 <h2>Have a learning project in mind?</h2>
